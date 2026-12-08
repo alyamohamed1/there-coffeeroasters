@@ -180,6 +180,7 @@ export const AR = {
   'the bean turns yellow, then tan, then brown, and smells of toast and bread as sugars and amino acids react.': 'تتحول الحبة إلى الأصفر ثم البني الفاتح ثم البني، وتفوح رائحة الخبز المحمص مع تفاعل السكريات والأحماض الأمينية.',
   'steam and gas build up and the bean pops open with an audible crack and swells. a light roast can stop here.': 'يتراكم البخار والغاز فتنفتح الحبة بصوت تشقق مسموع وتنتفخ. يمكن للتحميص الفاتح أن يتوقف هنا.',
   'the last 15 to 25% of the roast shapes sweetness and body. then the beans drop into the cooling tray. darker roasts carry on to second crack, around 224°c.': 'آخر 15 إلى 25% من التحميص يشكّل الحلاوة والقوام. ثم تنزل الحبوب إلى صينية التبريد. أما التحميص الداكن فيستمر حتى التشقق الثاني، نحو 224°م.',
+  'manama': 'المنامة', 'harbour row · manama': 'هاربر رو · المنامة',
 };
 
 // small words for building phrases

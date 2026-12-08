@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2EDE3">
 <meta name="color-scheme" content="light">
 <title>there° coffee roasters</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,14 +19,19 @@
 
 <header class="site"><div class="wrap">
   <a id="logo" class="logo" href="#home" aria-label="there° home"></a>
-  <nav class="main" aria-label="main">
+  <nav class="main" id="mainnav" aria-label="main">
     <a href="#about">about</a>
     <a href="#shop">shop</a>
     <a href="#menu">café menu</a>
     <a href="#roastery">roastery</a>
     <a href="#visit">visit</a>
+    <div class="mnav-foot">
+      <button type="button" class="mnav-lang" id="mnavlang" data-noi18n></button>
+      <a href="https://www.instagram.com/there.coffeeroasters/" target="_blank" rel="noopener">instagram</a>
+      <a href="tel:+97377995050" data-noi18n dir="ltr">+973 7799 5050</a>
+    </div>
   </nav>
-  <button id="menubtn" class="menubtn" aria-expanded="false" aria-label="menu">menu</button>
+  <button id="menubtn" class="menubtn" aria-expanded="false" aria-controls="mainnav" aria-label="open menu"><i></i><i></i></button>
   <button id="langbtn" class="langbtn" data-noi18n lang="ar">عربي</button>
   <button id="bagbtn" class="bagbtn" aria-label="open bag">bag <b id="bagcount">0</b></button>
 </div></header>

@@ -110,8 +110,8 @@ const POSTER = { tote: ['sand', 'natural canvas', '380 gsm'], cup: ['paper', 'st
 function posterHTML(p, big = false) {
   const [tone, a, b] = POSTER[p.kind] || ['sand', '', ''];
   const n = String(ALL.indexOf(p) + 1).padStart(2, '0');
-  return `<div class="poster ${tone}${big ? ' big' : ''}" aria-hidden="true"><span class="pt">item ${n}</span><span class="pr">${esc(p.kind)}</span>
-    <div class="pw">${wmSVG()}</div><div class="pn">${esc(p.name)}</div><div class="pd"><span>${esc(a)}</span><span>${esc(b)}</span></div><span class="pc">26 23° N 50 57° E</span></div>`;
+  return `<div class="poster ${tone}${big ? ' big' : ''}" aria-hidden="true"><span class="pt"></span><span class="pr">${esc(p.kind)}</span>
+    <div class="pw">${wmSVG()}</div><div class="pn">${esc(p.name)}</div><div class="pd"><span>${esc(a)}</span><span>${esc(b)}</span></div></div>`;
 }
 const picHTML = (p) => p.type === 'coffee' ? `<span class="skeleton"></span><img alt="" data-thumb="bag" data-id="${p.id}">` : posterHTML(p);
 const BREW_TILE = { espresso: ['1:2.2', '18 g in · 40 g out', '28 s'], filter: ['1:16', '15 g · 250 g water', '2:45'], 'cold brew': ['1:10', '100 g · 1 l cold', '14 h'], merch: ['°', 'tote · cup · tumbler', 'everyday'] };
@@ -371,7 +371,7 @@ function productPage(p) {
         <label class="opt"><input type="radio" name="size" value="250 g" checked><span>250 g</span></label><label class="opt"><input type="radio" name="size" value="1 kg"><span>1 kg</span></label></div></div>
       <div class="buygroup"><label class="lbl" for="grind">grind</label><select class="input" id="grind"><option>whole bean</option><option>espresso</option><option>filter / pour over</option><option>french press / cold brew</option></select></div>
 ` : ''}
-      <div class="buygroup" style="display:flex;gap:12px;align-items:center"><div class="qty"><button aria-label="less" id="qm">−</button><output id="qv">1</output><button aria-label="more" id="qp">+</button></div><button class="btn" id="addbtn" style="flex:1">add to bag</button></div>
+      <div class="buygroup buyrow" style="display:flex;gap:12px;align-items:center"><div class="qty"><button aria-label="less" id="qm">−</button><output id="qv">1</output><button aria-label="more" id="qp">+</button></div><button class="btn" id="addbtn" style="flex:1">add to bag</button></div>
       <div class="fulfil"><span>○ pickup at harbour row · free · ready in 2 hours</span><span>○ local delivery in manama · ${bhd(DELIVERY)} · next day</span></div>
     </div>
   </section></div>
@@ -459,7 +459,6 @@ P.menu = () => {
           <div class="ph-chat" aria-live="polite">${CHAT.map(([, side, top, me, text]) => `<div class="bub ${side} ${me ? 'me' : 'them'}" style="top:${top}%"><span class="bub-dots"><i></i><i></i><i></i></span><span class="bub-t">${text}</span></div>`).join('')}</div>
         </div>
       </div>
-      <p class="ph-hint mono" dir="ltr" aria-hidden="true"><span>01</span> / <span>${String(STORY.length).padStart(2, '0')}</span></p>
     </div>
   </section>
 
@@ -481,7 +480,7 @@ P.menu = () => {
     <header class="mx-head"><span class="mono">03</span><h2>desserts</h2><p class="mono"><span>served all day</span></p></header>
     <ul class="mx-list">${DESSERTS.map(dishHTML).join('')}</ul>
     <p class="mx-legend mono">${Object.keys(TAG).map(k => `<span>${tagsHTML(k)} <span>${TAG[k][0]}</span></span>`).join('')}</p>
-    <div class="mx-foot mono"><span><span>26 23° N 50 57° E · manama</span><br><span>you’re there°, that’s enough.</span></span><span><span>currency BHD</span><br><span>VAT included</span></span></div>
+    <div class="mx-foot mono"><span><span>harbour row · manama</span><br><span>you’re there°, that’s enough.</span></span><span><span>currency BHD</span><br><span>VAT included</span></span></div>
   </section>`;
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -492,7 +491,7 @@ P.menu = () => {
   const show = (i) => {
     if (i === cur) return; cur = i;
     slides.forEach((s, k) => s.classList.toggle('on', k === i));
-    hint.textContent = String(i + 1).padStart(2, '0');
+    if (hint) hint.textContent = String(i + 1).padStart(2, '0');
     // messages up to this slide; the newest types first, then lands
     CHAT.forEach(([from], k) => {
       const b = bubs[k], want = from <= i && from >= i - 1;
@@ -547,7 +546,7 @@ P.about = () => {
   app.innerHTML = `<section class="wrap page-head"><p class="kick">a•bout</p><h1>three years by the water</h1>
     <p class="lead">there° opened at harbour row in manama three years ago, a roastery and a coffee shop in one calm, white room on the waterfront of the financial harbour. we roast behind the bar, and we serve what we roast.</p></section>
   <section class="band" style="padding-top:20px"><div class="wrap split" style="align-items:center">
-    <figure class="ab-photo fade"><div class="ab-frame"><img src="img/storefront.jpg" alt="the there° storefront at harbour row, a barista passing the door"></div><figcaption class="mono"><span>there° · harbour row</span><span>26 23° N 50 57° E</span></figcaption></figure>
+    <figure class="ab-photo fade"><div class="ab-frame"><img src="img/storefront.jpg" alt="the there° storefront at harbour row, a barista passing the door"></div><figcaption class="mono"><span>there° · harbour row</span><span>manama</span></figcaption></figure>
     <div class="fade abouts">
       <div><span class="mono">01</span><h3>origin first</h3><p>we buy coffee we can trace: the country, the region, the farm or washing station, and how it was processed. all of it is printed on the bag.</p></div>
       <div><span class="mono">02</span><h3>quality, cup by cup</h3><p>every batch is roasted here and cupped before it reaches the bar or a bag. if it is not right, it does not leave.</p></div>
@@ -684,6 +683,19 @@ function render() {
   scrollTo({ top: 0, behavior: 'instant' });
 }
 addEventListener('hashchange', route);
+// phone menu: one tap opens a full-screen list, any link or escape closes it
+(() => {
+  const btn = $('#menubtn'), lang = $('#mnavlang'), lb = $('#langbtn');
+  const set = (o) => { document.body.classList.toggle('menu-open', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'close menu' : 'open menu'); };
+  btn.onclick = () => set(!document.body.classList.contains('menu-open'));
+  $$('nav.main a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('hashchange', () => set(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  matchMedia('(min-width:861px)').addEventListener('change', e => e.matches && set(false));
+  const syncLang = () => { lang.textContent = lb.textContent; lang.lang = lb.lang || ''; };
+  lang.onclick = () => { lb.click(); setTimeout(syncLang, 50); };
+  syncLang(); new MutationObserver(syncLang).observe(lb, { childList: true, characterData: true, subtree: true });
+})();
 addEventListener('scroll', () => $('header.site').classList.toggle('scrolled', scrollY > 8), { passive: true });
 initI18n(); paintBag(); renderDrawer(); paintOpen(); setInterval(paintOpen, 60000); bindSignup(document.querySelector('footer'));
 route();
