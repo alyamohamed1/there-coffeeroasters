@@ -167,7 +167,7 @@ export const AR = {
   'a v60 hides nothing. what ends up in the cup is the farm, the process and the roast. so we weigh the coffee, weigh the water, and pour by hand in slow circles, on the clock.': 'الـ V60 لا يخفي شيئاً. ما يصل إلى الكوب هو المزرعة وطريقة المعالجة والتحميص. لذلك نزن القهوة، ونزن الماء، ونصبّ يدوياً في دوائر بطيئة، مع التوقيت.',
   'order': 'الطلب', 'date': 'التاريخ', 'instagram': 'إنستغرام', 'prices include vat': 'الأسعار شاملة الضريبة', 'manama area': 'منطقة المنامة', '© 2026 there° coffee roasters': '© 2026 ⁦there°⁩ محمصة قهوة',
   'we will text you when your order is ready at harbour row, usually within two hours.': 'سنرسل لك رسالة عندما يصبح طلبك جاهزاً في هاربر رو، عادةً خلال ساعتين.', 'your order goes out tomorrow. we will text you when it is on the way.': 'يخرج طلبك غداً. سنرسل لك رسالة عندما يكون في الطريق.', 'demo order: nothing was charged or sent.': 'طلب تجريبي: لم يتم خصم أو إرسال أي شيء.', 'back to home': 'العودة إلى الرئيسية',
-  'precise to the gram,': 'دقيق حتى الغرام،', 'poured by hand': 'ومصبوب يدوياً', 'weighed to the gram': 'موزونة بالغرام', 'weighed, poured by hand': 'موزون، ويُصبّ يدوياً', 'pour': 'الصبّ', 'slow circles, timed': 'دوائر بطيئة، بتوقيت',
+  'precise by the gram': 'دقيق بالغرام', 'precise to the gram,': 'دقيق حتى الغرام،', 'poured by hand': 'ومصبوب يدوياً', 'weighed to the gram': 'موزونة بالغرام', 'weighed, poured by hand': 'موزون، ويُصبّ يدوياً', 'pour': 'الصبّ', 'slow circles, timed': 'دوائر بطيئة، بتوقيت',
 'featured coffee': 'القهوة المميزة',
   'drying': 'التجفيف',
   'yellowing + browning': 'الاصفرار والتحمير',

@@ -188,7 +188,7 @@ const espressoEdgeHTML = () => `<section class="band pour pour-edge"><div class=
   </div></section>`;
 const v60HTML = () => `<section class="band pour pour-v60"><div class="wrap pourgrid">
     <div class="pourstage"><canvas class="cv" id="v60-cv" aria-label="a v60 pour-over, the kettle pouring in slow circles"></canvas></div>
-    <div class="fade pourcopy"><h2 class="pour-h">precise to the gram,<br>poured by hand</h2></div>
+    <div class="fade pourcopy"><h2 class="pour-h">precise by the gram</h2></div>
   </div></section>`;
 const espressoHTML = (n, title = 'the pour') => `<section class="band pour"><div class="wrap pourgrid">
     <div class="fade pourcopy">${sn(n, 'es•pres•so')}<h2>${title}</h2>
