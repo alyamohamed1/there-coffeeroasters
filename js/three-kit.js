@@ -233,7 +233,11 @@ export async function espressoScene(canvas, { edge = false } = {}) {
   const ND = 6, drops = new THREE.InstancedMesh(dropG, dropMat(), ND); st.scene.add(drops); drops.frustumCulled = false;
   const dd = Array.from({ length: ND }, (_, i) => ({ s: i % 2, t: (i >> 1) / (ND / 2) + (i % 2) * 0.37, r: 0.017 + Math.random() * 0.006 }));
   const M = new THREE.Matrix4(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), gap = new THREE.Vector3();
-  let narrow = null; const frameE = () => { const n = st.camera.aspect < 1; if (n === narrow) return; narrow = n; if (n) { st.camera.position.set(0.55, 2.0, 5.6); st.camera.lookAt(0.6, 1.62, 0); } else { st.camera.position.set(0.3, 1.95, 4.7); st.camera.lookAt(0.45, 1.55, 0); } };
+  // on wide screens the stage gets wider than it was designed for; slide the camera so the portafilter stays pinned to the right edge
+  let lastA = -1; const frameE = () => { const A = st.camera.aspect; if (Math.abs(A - lastA) < 1e-3) return; lastA = A;
+    if (A < 1) { st.camera.position.set(0.55, 2.0, 5.6); st.camera.lookAt(0.6, 1.62, 0); return; }
+    const dx = -Math.max(0, A - 1.15) * 4.7 * Math.tan(THREE.MathUtils.degToRad(st.camera.fov / 2));
+    st.camera.position.set(0.3 + dx, 1.95, 4.7); st.camera.lookAt(0.45 + dx, 1.55, 0); };
   if (edge) { frameE(); } else { st.camera.position.set(0.1, 1.7, 6.4); st.camera.lookAt(0.0, 1.25, 0); }
   let px = 0; canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - 0.5; });
   const enter = () => { if (!edge) return 1; const r = canvas.getBoundingClientRect(); return Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.75))); };
@@ -372,7 +376,11 @@ export async function v60Scene(canvas) {
   const water = new THREE.Mesh(waterG, waterM); water.frustumCulled = false; water.visible = false; st.scene.add(water);
   const wc = new THREE.CubicBezierCurve3(new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()), wp = new THREE.Vector3();
   const SPOUT = new THREE.Vector3(), T = new THREE.Vector3();
-  let narrow = null; const frame = () => { const n = st.camera.aspect < 1; if (n === narrow) return; narrow = n; if (n) { st.camera.position.set(0.3, 4.9, 8.6); st.camera.lookAt(-0.35, 1.6, 0); } else { st.camera.position.set(-0.2, 4.8, 7.8); st.camera.lookAt(-1.05, 1.6, 0); } }; frame();
+  // wide screens: slide the camera so the kettle stays pinned to the left edge
+  let lastA = -1; const frame = () => { const A = st.camera.aspect; if (Math.abs(A - lastA) < 1e-3) return; lastA = A;
+    if (A < 1) { st.camera.position.set(0.3, 4.9, 8.6); st.camera.lookAt(-0.35, 1.6, 0); return; }
+    const dx = Math.max(0, A - 1.12) * 9.6 * Math.tan(THREE.MathUtils.degToRad(st.camera.fov / 2));
+    st.camera.position.set(-0.2 + dx, 4.8, 7.8); st.camera.lookAt(-1.05 + dx, 1.6, 0); }; frame();
   const enter = () => { const r = canvas.getBoundingClientRect(); return Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.4))); };
   st.renderer.shadowMap.autoUpdate = false; st.renderer.shadowMap.needsUpdate = true;
   let sm = 0, flow = 0, level = 0.28, lastLvl = 0.28;
