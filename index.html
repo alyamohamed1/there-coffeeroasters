@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>there° coffee roasters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/tex.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="splash" role="status" aria-label="loading there° coffee roasters"><canvas id="splash-cv" aria-hidden="true"></canvas><div class="sp-in"><div class="sp-logo" id="sp-logo"></div><p class="sp-coords" id="sp-coords">26 23° N&nbsp;&nbsp;50 57° E</p><div class="sp-bar"><i id="sp-bar"></i></div></div></div>
+<div class="topbar"><div class="wrap"><span data-open></span><span>pickup at harbour row or local delivery</span></div></div>
+
+<header class="site"><div class="wrap">
+  <a id="logo" class="logo" href="#home" aria-label="there° home"></a>
+  <nav class="main" aria-label="main">
+    <a href="#about">about</a>
+    <a href="#shop">shop</a>
+    <a href="#menu">café menu</a>
+    <a href="#roastery">roastery</a>
+    <a href="#visit">visit</a>
+  </nav>
+  <button id="menubtn" class="menubtn" aria-expanded="false" aria-label="menu">menu</button>
+  <button id="langbtn" class="langbtn" data-noi18n lang="ar">عربي</button>
+  <button id="bagbtn" class="bagbtn" aria-label="open bag">bag <b id="bagcount">0</b></button>
+</div></header>
+
+<main id="app"></main>
+
+<footer class="site"><div class="wrap fshort">
+  <div id="lockup" class="lockup"></div>
+  <div class="flinks">
+    <a href="https://www.instagram.com/there.coffeeroasters/" target="_blank" rel="noopener">instagram<span data-noi18n> @there.coffeeroasters</span></a>
+    <a href="tel:+97377995050" data-noi18n dir="ltr">+973 7799 5050</a>
+  </div>
+  <p class="fcopy">© 2026 there° coffee roasters</p>
+</div></footer>
+
+<div id="scrim" class="scrim"></div>
+<aside id="drawer" class="drawer" aria-hidden="true" aria-label="your bag">
+  <header><strong>your bag</strong><button class="x-close link" aria-label="close bag">close</button></header>
+  <div class="items"></div>
+  <footer>
+    <div style="display:flex;justify-content:space-between"><span>subtotal</span><span id="drawer-sub" class="mono">BHD 0.000</span></div>
+    <button id="drawer-bag" class="btn ghost block">view bag</button>
+    <button id="drawer-go" class="btn block">check out</button>
+  </footer>
+</aside>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
