@@ -1017,3 +1017,15 @@ footer.site .fshort .lockup{width:170px}footer.site .fshort .lockup .desc{font-s
   h1{font-size:clamp(46px,13vw,64px)}
   .page-head{padding-top:28px!important}
 }
+
+/* shop filters on phones: four compact dropdowns instead of chip rows */
+.mfilters{display:none}
+@media(max-width:700px){
+  .filters{display:none!important}
+  .mfilters{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 0 18px}
+  .msel{position:relative;display:block}
+  .msel span{position:absolute;left:12px;top:7px;font-family:var(--m);font-size:10.5px;letter-spacing:.04em;color:var(--olive);pointer-events:none}
+  .msel select{width:100%;appearance:none;-webkit-appearance:none;min-height:50px;padding:20px 30px 6px 12px;border:1px solid rgba(74,82,88,.3);border-radius:0;background:var(--paper,#faf8f4) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234A5258' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 12px center;font:inherit;font-size:15px;color:var(--ink)}
+  [dir=rtl] .msel span{left:auto;right:12px}
+  [dir=rtl] .msel select{padding:20px 12px 6px 30px;background-position:left 12px center}
+}

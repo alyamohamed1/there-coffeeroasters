@@ -324,6 +324,7 @@ function bindSignup(root) { $$('[data-signup]', root).forEach(f => f.onsubmit = 
 /* shop */
 const shopState = { type: 'all', brew: 'all', roast: 'all', sort: 'featured' };
 P.shop = () => {
+  const msel = (grp, label, opts) => `<label class="msel"><span>${label}</span><select data-m="${grp}" aria-label="${label}">${opts.map(([v, l]) => `<option value="${v}"${shopState[grp] === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
   const chip = (grp, val, label) => `<label class="opt"><input type="radio" name="${grp}" value="${val}" ${shopState[grp] === val ? 'checked' : ''}><span>${label}</span></label>`;
   app.innerHTML = `<section class="wrap page-head"><p class="kick">sh•op</p><h1>shop</h1><p class="lead">beans roasted at harbour row, and a few things we use every day.</p></section>
   <section class="wrap"><div class="filters">
@@ -331,6 +332,12 @@ P.shop = () => {
     <div class="grp" role="radiogroup" aria-label="brew method"><span>brew</span>${chip('brew', 'all', 'any')}${chip('brew', 'espresso', 'espresso')}${chip('brew', 'filter', 'filter')}${chip('brew', 'cold brew', 'cold brew')}</div>
     <div class="grp" role="radiogroup" aria-label="roast"><span>roast</span>${chip('roast', 'all', 'any')}${chip('roast', 'light', 'light')}${chip('roast', 'medium', 'medium')}${chip('roast', 'dark', 'medium-dark')}</div>
     <div class="grp" style="margin-left:auto"><span>sort</span><select class="input" id="sort" style="min-height:44px;width:auto"><option value="featured">featured</option><option value="low">price, low to high</option><option value="high">price, high to low</option></select></div>
+  </div>
+  <div class="mfilters">
+    ${msel('type', 'show', [['all', 'all'], ['coffee', 'coffee'], ['merch', 'merch']])}
+    ${msel('brew', 'brew', [['all', 'any'], ['espresso', 'espresso'], ['filter', 'filter'], ['cold brew', 'cold brew']])}
+    ${msel('roast', 'roast', [['all', 'any'], ['light', 'light'], ['medium', 'medium'], ['dark', 'medium-dark']])}
+    ${msel('sort', 'sort', [['featured', 'featured'], ['low', 'price, low to high'], ['high', 'price, high to low']])}
   </div><div class="grid" id="shopgrid"></div></section>`;
   $('#sort').value = shopState.sort;
   const draw = () => {
@@ -349,6 +356,10 @@ P.shop = () => {
   };
   $$('.filters input').forEach(i => i.onchange = () => { shopState[i.name] = i.value; draw(); });
   $('#sort').onchange = e => { shopState.sort = e.target.value; draw(); };
+  // phone dropdowns drive the same state; keep both sets of controls in step
+  const sync = () => { $$('.filters input').forEach(i => i.checked = shopState[i.name] === i.value); $('#sort').value = shopState.sort; $$('[data-m]').forEach(m => m.value = shopState[m.dataset.m]); };
+  $$('[data-m]').forEach(m => m.onchange = () => { shopState[m.dataset.m] = m.value; sync(); draw(); });
+  $$('.filters input').forEach(i => i.addEventListener('change', sync)); $('#sort').addEventListener('change', sync);
   draw();
 };
 
